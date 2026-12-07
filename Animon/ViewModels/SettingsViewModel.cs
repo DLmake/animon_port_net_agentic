@@ -23,8 +23,9 @@ public partial class SettingsViewModel : BaseViewModel {
     }
     [RelayCommand] async Task ClearData() {
         await _db.Connection.DropTableAsync<Animon.Models.Sighting>();
+        await _db.Connection.DropTableAsync<Animon.Models.Image>();
         await _db.Connection.DropTableAsync<Animon.Models.Species>();
-        await _db.InitAsync();
+        await _db.InitializeAsync();
         StorageInfo = "Data cleared.";
     }
     void UpdateStorageInfo() {

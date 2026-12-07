@@ -21,7 +21,7 @@
                            FontFamily="PressStart2P"
                            FontSize="9"
                            TextColor="{StaticResource RarityRare}" />
-                    <Label Text="Claude API Key"
+                    <Label Text="iNaturalist API Key"
                            FontFamily="PressStart2P"
                            FontSize="7"
                            TextColor="{StaticResource TextMuted}" />

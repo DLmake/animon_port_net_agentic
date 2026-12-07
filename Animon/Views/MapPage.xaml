@@ -7,7 +7,7 @@
              BackgroundColor="{StaticResource BackgroundColor}">
     <Grid>
         <WebView Source="{Binding MapHtml, Converter={StaticResource HtmlSourceConverter}}"
-                 IsVisible="{Binding IsBusy, Converter={StaticResource NullToBoolConverter}, ConverterParameter=invert}" />
+                 IsVisible="{Binding IsNotBusy}" />
         <ActivityIndicator IsRunning="{Binding IsBusy}"
                            Color="{StaticResource PrimaryColor}"
                            VerticalOptions="Center"
