@@ -1,4 +1,7 @@
-﻿<Application xmlns:local="clr-namespace:Animon"
+﻿<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Animon.Converters"
+             xmlns:local="clr-namespace:Animon"
              x:Class="Animon.App">
     <Application.Resources>
         <ResourceDictionary>
@@ -6,6 +9,11 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <converters:RarityColorConverter x:Key="RarityColorConverter" />
+            <converters:CategoryEmojiConverter x:Key="CategoryEmojiConverter" />
+            <converters:ConfidenceToPercentConverter x:Key="ConfidenceToPercentConverter" />
+            <converters:NullToBoolConverter x:Key="NullToBoolConverter" />
+            <converters:HtmlSourceConverter x:Key="HtmlSourceConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
