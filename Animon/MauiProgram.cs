@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using Animon.Data;
 
 namespace Animon;
 
@@ -15,10 +16,19 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
+		builder.Services.AddSingleton<DatabaseContext>();
+		builder.Services.AddSingleton<SpeciesRepository>();
+		builder.Services.AddSingleton<SightingRepository>();
+
 #if DEBUG
 		builder.Logging.AddDebug();
 #endif
 
-		return builder.Build();
+		var app = builder.Build();
+
+		var db = app.Services.GetRequiredService<DatabaseContext>();
+		db.InitializeAsync().GetAwaiter().GetResult();
+
+		return app;
 	}
 }
