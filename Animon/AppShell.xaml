@@ -1,11 +1,24 @@
-<Shell
-    x:Class="Animon.AppShell"
-    xmlns:local="clr-namespace:Animon"
-    Title="Animon">
-
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="Animon.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:Animon.Views"
+       Shell.NavBarIsVisible="False">
+    <TabBar>
+        <Tab Title="COLLECT">
+            <ShellContent Route="dashboard" ContentTemplate="{DataTemplate views:DashboardPage}" />
+        </Tab>
+        <Tab Title="POKÉDEX">
+            <ShellContent Route="pokedex" ContentTemplate="{DataTemplate views:PokedexPage}" />
+        </Tab>
+        <Tab Title="CAPTURE">
+            <ShellContent Route="capture" ContentTemplate="{DataTemplate views:CapturePage}" />
+        </Tab>
+        <Tab Title="MAP">
+            <ShellContent Route="map" ContentTemplate="{DataTemplate views:MapPage}" />
+        </Tab>
+        <Tab Title="SETTINGS">
+            <ShellContent Route="settings" ContentTemplate="{DataTemplate views:SettingsPage}" />
+        </Tab>
+    </TabBar>
 </Shell>
