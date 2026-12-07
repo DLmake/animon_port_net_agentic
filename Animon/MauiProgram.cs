@@ -52,8 +52,9 @@ public static class MauiProgram
 
 		var app = builder.Build();
 
+		// Run DB init on a background thread so we don't block the Android main thread (causes ANR)
 		var db = app.Services.GetRequiredService<DatabaseContext>();
-		db.InitializeAsync().GetAwaiter().GetResult();
+		Task.Run(async () => await db.InitializeAsync()).GetAwaiter().GetResult();
 
 		return app;
 	}
