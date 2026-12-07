@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Animon.Converters"
+             x:Class="Animon.Views.CapturePage"
+             Title="Capture">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <Label Text="CAPTURE"
+                   Style="{StaticResource RetroHeading}"
+                   FontSize="14" />
+
+            <!-- Photo preview zone -->
+            <Border HeightRequest="280"
+                    BackgroundColor="{StaticResource NavyDarkColor}"
+                    StrokeThickness="4"
+                    Stroke="{StaticResource PrimaryColor}">
+                <Grid>
+                    <!-- Photo preview -->
+                    <Image Source="{Binding PhotoPath}"
+                           Aspect="AspectFill"
+                           IsVisible="{Binding PhotoPath, Converter={StaticResource NullToBoolConverter}}" />
+                    <!-- Placeholder -->
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="12"
+                                         IsVisible="{Binding PhotoPath, Converter={StaticResource NullToBoolConverter}, ConverterParameter=invert}">
+                        <Label Text="📷" FontSize="60" HorizontalOptions="Center" />
+                        <Label Text="TAP TO CAPTURE" FontFamily="PressStart2P" FontSize="8"
+                               TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Camera / Gallery buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0"
+                        Text="📷 CAMERA"
+                        Command="{Binding TakePhotoCommand}"
+                        Style="{StaticResource RetroButton}" />
+                <Button Grid.Column="1"
+                        Text="🖼 GALLERY"
+                        Command="{Binding PickPhotoCommand}"
+                        Style="{StaticResource RetroButtonSecondary}" />
+            </Grid>
+
+            <!-- Location status -->
+            <Label Text="{Binding LocationStatus}"
+                   FontFamily="PressStart2P"
+                   FontSize="7"
+                   TextColor="{StaticResource RarityRare}"
+                   IsVisible="{Binding LocationStatus, Converter={StaticResource NullToBoolConverter}}" />
+
+            <!-- Identify spinner -->
+            <ActivityIndicator IsRunning="{Binding IsIdentifying}"
+                               Color="{StaticResource PrimaryColor}"
+                               HeightRequest="40"
+                               IsVisible="{Binding IsIdentifying}" />
+
+            <!-- Identify button (shown when photo set, no result yet) -->
+            <Button Text="🔍 IDENTIFY SPECIES"
+                    Command="{Binding IdentifyCommand}"
+                    Style="{StaticResource RetroButton}"
+                    IsVisible="{Binding CanIdentify}" />
+
+            <!-- Identification result card -->
+            <Border IsVisible="{Binding Identified, Converter={StaticResource NullToBoolConverter}}"
+                    BackgroundColor="{StaticResource NavyDarkColor}"
+                    StrokeThickness="4"
+                    Stroke="{StaticResource RarityRare}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding Identified.CommonName}"
+                           FontFamily="PressStart2P"
+                           FontSize="11"
+                           TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="{Binding Identified.ScientificName}"
+                           FontAttributes="Italic"
+                           FontSize="13"
+                           TextColor="{StaticResource TextMuted}" />
+                    <Label Text="{Binding Identified.Rarity}"
+                           FontFamily="PressStart2P"
+                           FontSize="8"
+                           TextColor="{Binding Identified.Rarity, Converter={StaticResource RarityColorConverter}}" />
+
+                    <Label Text="CONFIDENCE:"
+                           FontFamily="PressStart2P"
+                           FontSize="7"
+                           TextColor="{StaticResource TextMuted}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <ProgressBar Grid.Column="0"
+                                     Progress="{Binding Identified.Confidence}"
+                                     ProgressColor="{StaticResource RarityRare}"
+                                     VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Identified.Confidence, Converter={StaticResource ConfidenceToPercentConverter}}"
+                               FontFamily="PressStart2P"
+                               FontSize="8"
+                               TextColor="{StaticResource RarityRare}" />
+                    </Grid>
+
+                    <Entry Placeholder="Where did you spot it?"
+                           Text="{Binding Notes}"
+                           Style="{StaticResource RetroEntry}" />
+
+                    <Button Text="✓ ADD TO COLLECTION"
+                            Command="{Binding SaveCommand}"
+                            Style="{StaticResource RetroButton}" />
+                    <Button Text="✕ RETAKE"
+                            Command="{Binding RetakeCommand}"
+                            Style="{StaticResource RetroButtonDanger}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,28 +1,28 @@
 # UI Agent
-Branch: feature/ui | Status: PENDING
+Branch: feature/ui | Status: DONE
 
-## Current task
-—
+## What was built
+- `Resources/Fonts/PressStart2P-Regular.ttf` — pixel font downloaded from Google Fonts
+- `Resources/Styles/Colors.xaml` — full retro palette (bg, primary, success, gold, border, rarity colors)
+- `Resources/Styles/Styles.xaml` — RetroButton, RetroButtonSecondary, RetroButtonDanger, RetroLabel, RetroHeading, RetroEntry, RetroCard, Shell styles
+- `Converters/RarityColorConverter.cs` — rarity string → Color
+- `Converters/CategoryEmojiConverter.cs` — category string → emoji
+- `Converters/ConfidenceToPercentConverter.cs` — double → "XX%"
+- `Converters/NullToBoolConverter.cs` — null/empty → bool (invertable via parameter)
+- `Converters/HtmlSourceConverter.cs` — string → HtmlWebViewSource
+- `App.xaml` — xmlns:converters + all 5 converters registered as app-level resources
+- `MauiProgram.cs` — PressStart2P font registered
+- `Views/DashboardPage.xaml` — stats grid (5 cols), empty state, 2-col sightings CollectionView
+- `Views/PokedexPage.xaml` — search bar, horizontal category filter, 3-col species grid
+- `Views/CapturePage.xaml` — photo preview zone, camera/gallery buttons, identify flow, result card
+- `Views/SpeciesDetailPage.xaml` — hero image, taxonomy table, caught/uncaught status badge
+- `Views/SightingDetailPage.xaml` — sighting photo, catch data table, action buttons
+- `Views/MapPage.xaml` — WebView with HtmlSourceConverter + activity indicator
+- `Views/SettingsPage.xaml` — API key entry/save, about section, clear data
 
-## Done (last 3)
-—
-
-## Next
-- Resources/Fonts/: add PressStart2P-Regular.ttf; register in MauiProgram
-- Resources/Styles/Colors.xaml — retro palette (#0f1923, #fb2e01, #6fcb9f, #ffe28a, #fffeb3, #666547)
-- Resources/Styles/Styles.xaml — RetroContainer, RetroButton, RetroLabel styles
-- Views/WelcomePage.xaml — landing hero, feature cards
-- Views/DashboardPage.xaml — stats bar + sighting grid (CollectionView)
-- Views/CapturePage.xaml — camera zone, identify button, result card, notes, save
-- Views/PokedexPage.xaml — search bar, category filter chips, species grid
-- Views/SpeciesDetailPage.xaml — species card, taxonomy table, caught badge
-- Views/SightingDetailPage.xaml — sighting photo, catch data table, delete button
-- Views/MapPage.xaml — WebView with Leaflet HTML or use MAUI Map control
-- Views/SettingsPage.xaml — API key entry field, save button
-
-## Blockers / decisions
-- Font: PressStart2P — download from Google Fonts and place in Resources/Fonts/
-- Pixel art category icons: create or use SVGs at Resources/Images/ (bird.png, mammal.png, etc.)
-- Retro container style: thick border (4dp), dark background, pixel-font label
-- Map: use an embedded HTML/Leaflet WebView (simplest offline-compatible approach)
-- See docs/FEATURES.md for screen list and retro style rules
+## Key decisions
+- NullToBoolConverter with ConverterParameter="invert" handles show/hide toggling
+- All page-level bindings use {Binding ...} — ViewModels are the Logic agent's concern
+- Converters registered at App.xaml level so all pages use {StaticResource ...} without per-page xmlns
+- Pokedex active-category button color handled by Logic agent ViewModel (SelectCategoryCommand)
+- IsCaught opacity on Pokedex grid: Logic agent ViewModel exposes IsCaught as double (1.0/0.4)

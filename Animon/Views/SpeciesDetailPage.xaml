@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Animon.Converters"
+             x:Class="Animon.Views.SpeciesDetailPage"
+             Title="{Binding Species.CommonName}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Hero image or emoji -->
+            <Border HeightRequest="240"
+                    BackgroundColor="{StaticResource NavyDarkColor}"
+                    StrokeThickness="4"
+                    Stroke="{Binding Species.Rarity, Converter={StaticResource RarityColorConverter}}">
+                <Grid>
+                    <Image Source="{Binding Species.ReferenceImagePath}"
+                           Aspect="AspectFill"
+                           IsVisible="{Binding Species.ReferenceImagePath, Converter={StaticResource NullToBoolConverter}}" />
+                    <Label Text="{Binding Species.Category, Converter={StaticResource CategoryEmojiConverter}}"
+                           FontSize="80"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           IsVisible="{Binding Species.ReferenceImagePath, Converter={StaticResource NullToBoolConverter}, ConverterParameter=invert}" />
+                </Grid>
+            </Border>
+
+            <!-- Name & taxonomy -->
+            <Label Text="{Binding Species.CommonName}"
+                   FontFamily="PressStart2P"
+                   FontSize="13"
+                   TextColor="{StaticResource TextPrimary}" />
+            <Label Text="{Binding Species.ScientificName}"
+                   FontAttributes="Italic"
+                   FontSize="12"
+                   TextColor="{StaticResource TextMuted}" />
+            <Label Text="{Binding RarityDisplay}"
+                   FontFamily="PressStart2P"
+                   FontSize="9"
+                   TextColor="{Binding Species.Rarity, Converter={StaticResource RarityColorConverter}}" />
+
+            <!-- Description -->
+            <Label Text="{Binding Species.Description}"
+                   FontSize="13"
+                   TextColor="{StaticResource TextPrimary}"
+                   LineHeight="1.5" />
+
+            <!-- Data table -->
+            <Border BackgroundColor="{StaticResource NavyDarkColor}"
+                    StrokeThickness="4"
+                    Stroke="{StaticResource BorderColor}"
+                    Padding="12">
+                <VerticalStackLayout Spacing="0">
+                    <Label Text="DATA" FontFamily="PressStart2P" FontSize="9"
+                           TextColor="{StaticResource RarityRare}" Margin="0,0,0,10" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Kingdom"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextMuted}" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Species.Kingdom}"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextPrimary}" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="Family"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextMuted}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Species.Family}"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextPrimary}" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="Genus"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextMuted}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Species.Genus}"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextPrimary}" />
+                        <Label Grid.Row="3" Grid.Column="0" Text="Habitat"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextMuted}" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding Species.Habitat}"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextPrimary}" />
+                        <Label Grid.Row="4" Grid.Column="0" Text="Sightings"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextMuted}" />
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding Species.TotalSightings}"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextPrimary}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Status badge -->
+            <Border BackgroundColor="{StaticResource NavyDarkColor}"
+                    StrokeThickness="4"
+                    Stroke="{StaticResource BorderColor}"
+                    Padding="12">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="STATUS" FontFamily="PressStart2P" FontSize="9"
+                           TextColor="{StaticResource RarityRare}" />
+                    <!-- Caught -->
+                    <Label Text="✅ IN YOUR COLLECTION!"
+                           FontFamily="PressStart2P"
+                           FontSize="8"
+                           TextColor="{StaticResource SuccessColor}"
+                           IsVisible="{Binding IsCaught}" />
+                    <!-- Not caught -->
+                    <VerticalStackLayout Spacing="10"
+                                         IsVisible="{Binding IsCaught, Converter={StaticResource NullToBoolConverter}, ConverterParameter=invert}">
+                        <Label Text="❓ NOT YET CAUGHT"
+                               FontFamily="PressStart2P"
+                               FontSize="8"
+                               TextColor="{StaticResource TextMuted}" />
+                        <Button Text="📷 CAPTURE THIS SPECIES"
+                                Command="{Binding CaptureCommand}"
+                                Style="{StaticResource RetroButton}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
