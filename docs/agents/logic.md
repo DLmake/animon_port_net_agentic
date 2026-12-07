@@ -1,23 +1,25 @@
 # Logic Agent
-Branch: feature/logic | Status: PENDING
+Branch: feature/logic | Status: DONE
 
 ## Current task
 —
 
-## Done (last 3)
-—
+## Done (last 5)
+- Services: SettingsService, INaturalistService, PhotoService, LocationService, IdentificationResult
+- ViewModels: BaseViewModel, DashboardViewModel, PokedexViewModel, CaptureViewModel, SpeciesDetailViewModel, SightingDetailViewModel, MapViewModel, SettingsViewModel + SightingEntry/SpeciesEntry records
+- AppShell: 5-tab navigation (dashboard, pokedex, capture, map, settings) + 2 detail routes
+- Views: 7 stub XAML pages with code-behind + IQueryAttributable for detail pages
+- MauiProgram: DI registrations for all data, services, VMs, pages
 
-## Next
-- Services/INaturalistService.cs — POST photo to Vision API, parse result, use API key from Preferences
-- Services/PhotoService.cs — MediaPicker + copy to AppDataDirectory/photos/
-- Services/LocationService.cs — Geolocation.GetLocationAsync()
-- Services/SettingsService.cs — read/write INaturalistApiKey via Preferences
-- ViewModels: DashboardViewModel, CaptureViewModel, PokedexViewModel, SpeciesDetailViewModel, SightingDetailViewModel, MapViewModel, SettingsViewModel
-- Navigation: Shell-based routing, register routes in AppShell.xaml
+## Notes for other agents
+- SettingsService stores iNaturalist API key under "inat_api_key" via Preferences
+- INaturalistService calls https://api.inaturalist.org/v1/computervision/score_image
+- CaptureViewModel: TakePhotoCommand, PickPhotoCommand, IdentifyCommand, SaveCommand, RetakeCommand; CanIdentify is a computed bool
+- SettingsViewModel: SaveApiKeyCommand (not SaveCommand), ClearDataCommand, ApiKeyStatus/Color, StorageInfo
+- SightingDetailViewModel: GpsDisplay, ViewSpeciesCommand, BackCommand
+- SpeciesDetailViewModel: RarityDisplay, CaptureCommand
+- Model stubs in Models/ and Data/ — data agent's real versions on feature/data will override these on merge
+- Shell routes: //dashboard, //pokedex, //capture, //map, //settings; detail routes: sighting-detail?id=N, species-detail?id=N
 
 ## Blockers / decisions
-- iNaturalist Vision API endpoint: https://api.inaturalist.org/v1/computervision/score_image
-- API key stored in Preferences["inat_api_key"] — read in INaturalistService
-- CommunityToolkit.Mvvm: use [ObservableProperty] and [RelayCommand]
-- Depends on Data agent completing DatabaseContext + repositories first
-- See docs/FEATURES.md for all screens and business logic
+—
