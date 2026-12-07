@@ -9,7 +9,7 @@ public class DatabaseContext {
     public async Task InitializeAsync() {
         await Connection.CreateTableAsync<Species>();
         await Connection.CreateTableAsync<Sighting>();
-        await Connection.CreateTableAsync<Image>();
+        await Connection.CreateTableAsync<Animon.Models.Image>();
         await SeedAsync();
     }
     async Task SeedAsync() {

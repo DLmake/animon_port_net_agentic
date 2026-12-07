@@ -93,7 +93,7 @@
                            IsVisible="{Binding IsCaught}" />
                     <!-- Not caught -->
                     <VerticalStackLayout Spacing="10"
-                                         IsVisible="{Binding IsCaught, Converter={StaticResource NullToBoolConverter}, ConverterParameter=invert}">
+                                         IsVisible="{Binding IsNotCaught}">
                         <Label Text="❓ NOT YET CAUGHT"
                                FontFamily="PressStart2P"
                                FontSize="8"

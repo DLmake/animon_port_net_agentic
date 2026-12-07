@@ -11,6 +11,8 @@ public partial class SpeciesDetailViewModel : BaseViewModel {
     }
     [ObservableProperty] Species? species;
     [ObservableProperty] bool isCaught;
+    public bool IsNotCaught => !IsCaught;
+    partial void OnIsCaughtChanged(bool value) => OnPropertyChanged(nameof(IsNotCaught));
     public string RarityDisplay => Species?.Rarity?.ToUpper() switch {
         "UNCOMMON" => "★★ UNCOMMON",
         "RARE" => "★★★ RARE",
