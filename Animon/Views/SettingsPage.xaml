@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Animon.Converters"
+             x:Class="Animon.Views.SettingsPage"
+             Title="Settings">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <Label Text="SETTINGS"
+                   Style="{StaticResource RetroHeading}"
+                   FontSize="14" />
+
+            <!-- API Key section -->
+            <Border BackgroundColor="{StaticResource NavyDarkColor}"
+                    StrokeThickness="4"
+                    Stroke="{StaticResource BorderColor}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="AI IDENTIFICATION"
+                           FontFamily="PressStart2P"
+                           FontSize="9"
+                           TextColor="{StaticResource RarityRare}" />
+                    <Label Text="Claude API Key"
+                           FontFamily="PressStart2P"
+                           FontSize="7"
+                           TextColor="{StaticResource TextMuted}" />
+                    <Entry Placeholder="sk-ant-..."
+                           Text="{Binding ApiKey}"
+                           IsPassword="True"
+                           Style="{StaticResource RetroEntry}" />
+                    <Label Text="{Binding ApiKeyStatus}"
+                           FontFamily="PressStart2P"
+                           FontSize="7"
+                           TextColor="{Binding ApiKeyStatusColor}"
+                           IsVisible="{Binding ApiKeyStatus, Converter={StaticResource NullToBoolConverter}}" />
+                    <Button Text="💾 SAVE KEY"
+                            Command="{Binding SaveApiKeyCommand}"
+                            Style="{StaticResource RetroButton}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- App info section -->
+            <Border BackgroundColor="{StaticResource NavyDarkColor}"
+                    StrokeThickness="4"
+                    Stroke="{StaticResource BorderColor}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="ABOUT"
+                           FontFamily="PressStart2P"
+                           FontSize="9"
+                           TextColor="{StaticResource RarityRare}" />
+                    <Label Text="ANIMON" FontFamily="PressStart2P" FontSize="13"
+                           TextColor="{StaticResource PrimaryColor}" HorizontalOptions="Center" />
+                    <Label Text="Wildlife Spotter v1.0"
+                           FontFamily="PressStart2P"
+                           FontSize="7"
+                           TextColor="{StaticResource TextMuted}"
+                           HorizontalOptions="Center" />
+                    <Label Text="Catch em all in the wild!"
+                           FontFamily="PressStart2P"
+                           FontSize="7"
+                           TextColor="{StaticResource TextMuted}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Data management -->
+            <Border BackgroundColor="{StaticResource NavyDarkColor}"
+                    StrokeThickness="4"
+                    Stroke="{StaticResource BorderColor}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="DATA"
+                           FontFamily="PressStart2P"
+                           FontSize="9"
+                           TextColor="{StaticResource RarityRare}" />
+                    <Label Text="{Binding StorageInfo}"
+                           FontFamily="PressStart2P"
+                           FontSize="7"
+                           TextColor="{StaticResource TextMuted}" />
+                    <Button Text="🗑 CLEAR ALL DATA"
+                            Command="{Binding ClearDataCommand}"
+                            Style="{StaticResource RetroButtonDanger}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

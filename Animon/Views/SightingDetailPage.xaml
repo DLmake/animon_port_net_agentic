@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Animon.Converters"
+             x:Class="Animon.Views.SightingDetailPage"
+             Title="Sighting">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Photo or placeholder -->
+            <Border HeightRequest="280"
+                    BackgroundColor="{StaticResource NavyDarkColor}"
+                    StrokeThickness="4"
+                    Stroke="{Binding Species.Rarity, Converter={StaticResource RarityColorConverter}}">
+                <Grid>
+                    <Image Source="{Binding Sighting.ImagePath}"
+                           Aspect="AspectFill"
+                           IsVisible="{Binding Sighting.ImagePath, Converter={StaticResource NullToBoolConverter}}" />
+                    <Label Text="📷"
+                           FontSize="80"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           IsVisible="{Binding Sighting.ImagePath, Converter={StaticResource NullToBoolConverter}, ConverterParameter=invert}" />
+                </Grid>
+            </Border>
+
+            <!-- Species name + rarity -->
+            <Label Text="{Binding Species.CommonName}"
+                   FontFamily="PressStart2P"
+                   FontSize="12"
+                   TextColor="{StaticResource TextPrimary}" />
+            <Label Text="{Binding Species.Rarity}"
+                   FontFamily="PressStart2P"
+                   FontSize="8"
+                   TextColor="{Binding Species.Rarity, Converter={StaticResource RarityColorConverter}}" />
+
+            <!-- Catch data table -->
+            <Border BackgroundColor="{StaticResource NavyDarkColor}"
+                    StrokeThickness="4"
+                    Stroke="{StaticResource BorderColor}"
+                    Padding="12">
+                <VerticalStackLayout Spacing="0">
+                    <Label Text="CATCH DATA" FontFamily="PressStart2P" FontSize="9"
+                           TextColor="{StaticResource RarityRare}" Margin="0,0,0,10" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Date"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextMuted}" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Sighting.SightedAt, StringFormat='{0:dd MMM yyyy}'}"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextPrimary}" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="Location"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextMuted}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Sighting.LocationName}"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextPrimary}" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="GPS"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextMuted}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding GpsDisplay}"
+                               FontFamily="PressStart2P" FontSize="6" TextColor="{StaticResource TextPrimary}" />
+                        <Label Grid.Row="3" Grid.Column="0" Text="AI Match"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextMuted}" />
+                        <Grid Grid.Row="3" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                            <ProgressBar Grid.Column="0"
+                                         Progress="{Binding Sighting.AiConfidence}"
+                                         ProgressColor="{StaticResource RarityRare}"
+                                         VerticalOptions="Center" />
+                            <Label Grid.Column="1"
+                                   Text="{Binding Sighting.AiConfidence, Converter={StaticResource ConfidenceToPercentConverter}}"
+                                   FontFamily="PressStart2P" FontSize="7"
+                                   TextColor="{StaticResource RarityRare}" />
+                        </Grid>
+                        <Label Grid.Row="4" Grid.Column="0" Text="Notes"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextMuted}" />
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding Sighting.Notes}"
+                               FontFamily="PressStart2P" FontSize="7" TextColor="{StaticResource TextPrimary}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Action buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0"
+                        Text="VIEW SPECIES"
+                        Command="{Binding ViewSpeciesCommand}"
+                        Style="{StaticResource RetroButton}"
+                        FontSize="8" />
+                <Button Grid.Column="1"
+                        Text="✕ REMOVE"
+                        Command="{Binding DeleteCommand}"
+                        Style="{StaticResource RetroButtonDanger}" />
+            </Grid>
+
+            <!-- Back link -->
+            <Label Text="← MY COLLECTION"
+                   FontFamily="PressStart2P"
+                   FontSize="8"
+                   TextColor="{StaticResource RarityRare}"
+                   HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding BackCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
