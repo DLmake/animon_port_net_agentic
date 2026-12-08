@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Animon.Views.Screens.PokedexScreen"
+             BackgroundColor="#29AAFD">
+
+    <Grid>
+
+        <Grid ColumnDefinitions="*,18" ColumnSpacing="0">
+
+            <Grid RowDefinitions="Auto,*" RowSpacing="0">
+                <Grid ColumnDefinitions="*,Auto" Padding="10,9" BackgroundColor="{StaticResource LcdDark}">
+                    <Label Text="POKÉDEX" FontFamily="PressStart2P" FontSize="10" TextColor="White"/>
+                    <Label x:Name="CaughtCount" Grid.Column="1" FontFamily="PressStart2P" FontSize="8"
+                           TextColor="#98FB3B" VerticalOptions="Center"/>
+                </Grid>
+                <ScrollView x:Name="Scroller" Grid.Row="1">
+                    <Grid x:Name="Cells" ColumnSpacing="0" RowSpacing="0"/>
+                </ScrollView>
+            </Grid>
+
+            <!-- Red hinge strip down the right side -->
+            <BoxView Grid.Column="1">
+                <BoxView.Background>
+                    <LinearGradientBrush EndPoint="1,0">
+                        <GradientStop Color="#8B061C" Offset="0"/>
+                        <GradientStop Color="#FF6B7F" Offset="0.35"/>
+                        <GradientStop Color="#DC0A2D" Offset="0.65"/>
+                        <GradientStop Color="#8B061C" Offset="1"/>
+                    </LinearGradientBrush>
+                </BoxView.Background>
+            </BoxView>
+        </Grid>
+
+        <!-- ── Species detail overlay ── -->
+        <Grid x:Name="DetailOverlay" IsVisible="False" BackgroundColor="#99000000">
+            <Border Margin="12" BackgroundColor="{StaticResource CardWhite}"
+                    Stroke="{StaticResource CardStroke}" StrokeThickness="2"
+                    Padding="16">
+                <Border.StrokeShape><RoundRectangle CornerRadius="8"/></Border.StrokeShape>
+                <ScrollView x:Name="DetailScroll" VerticalScrollBarVisibility="Never">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label x:Name="DetailName" Grid.Column="0"
+                               FontFamily="PressStart2P" FontSize="10"
+                               TextColor="{StaticResource ShellRed}"
+                               LineBreakMode="WordWrap"/>
+                        <Border Grid.Column="1" BackgroundColor="{StaticResource ShellRed}"
+                                WidthRequest="30" HeightRequest="30"
+                                StrokeThickness="0">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="4"/></Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCloseDetailTapped"/>
+                            </Border.GestureRecognizers>
+                            <Label Text="X" FontFamily="PressStart2P" FontSize="10"
+                                   TextColor="White"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                    </Grid>
+                    <Image x:Name="DetailPhoto" HeightRequest="220" Aspect="AspectFit" IsVisible="False"/>
+                    <Label x:Name="DetailScientific" FontFamily="PressStart2P" FontSize="7"
+                           TextColor="{StaticResource LensBlue}" FontAttributes="Italic"/>
+                    <Label x:Name="DetailRarity" FontFamily="PressStart2P" FontSize="8"
+                           TextColor="{StaticResource ShellRed}"/>
+                    <Label x:Name="DetailCategory" FontFamily="PressStart2P" FontSize="7"
+                           TextColor="{StaticResource InkSoft}"/>
+                    <Label x:Name="DetailDescription" LineHeight="1.8" FontFamily="PressStart2P" FontSize="7"
+                           TextColor="{StaticResource InkColor}" LineBreakMode="WordWrap"/>
+                </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentView>

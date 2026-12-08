@@ -38,6 +38,7 @@ public partial class CaptureViewModel : BaseViewModel {
         catch (Exception ex) { Identified = new IdentificationResult { CommonName = ex.Message }; }
         finally { IsIdentifying = false; }
     }
+    public Action? OnSaved { get; set; }
     [RelayCommand] async Task Save() {
         if (PhotoPath == null || Identified == null) return;
         IsBusy = true;
@@ -45,8 +46,20 @@ public partial class CaptureViewModel : BaseViewModel {
             int speciesId = 0;
             if (Identified.AiProviderId != null) {
                 var allSpecies = await _speciesRepo.GetAllAsync();
-                var match = allSpecies.FirstOrDefault(s => s.AiProviderId == Identified.AiProviderId);
-                speciesId = match?.Id ?? 0;
+                // built-in species have no iNaturalist id, so fall back to the scientific name
+                var match = allSpecies.FirstOrDefault(s => s.AiProviderId == Identified.AiProviderId)
+                    ?? allSpecies.FirstOrDefault(s => string.Equals(
+                        s.ScientificName, Identified.ScientificName, StringComparison.OrdinalIgnoreCase));
+                if (match == null) {
+                    // first time this species is caught: give it its own Pokédex square
+                    match = new Species {
+                        CommonName = Identified.CommonName, ScientificName = Identified.ScientificName,
+                        Category = Identified.Category, Rarity = Identified.Rarity,
+                        AiProviderId = Identified.AiProviderId,
+                    };
+                    await _speciesRepo.InsertAsync(match);
+                }
+                speciesId = match.Id;
             }
             var sighting = new Sighting {
                 SpeciesId = speciesId, ImagePath = PhotoPath,
@@ -55,7 +68,7 @@ public partial class CaptureViewModel : BaseViewModel {
             };
             await _sightings.InsertAsync(sighting);
             Retake();
-            await Shell.Current.GoToAsync("//dashboard");
+            OnSaved?.Invoke();
         } finally { IsBusy = false; }
     }
     [RelayCommand] void Retake() {

@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:screens="clr-namespace:Animon.Views.Screens"
+             xmlns:controls="clr-namespace:Animon.Controls"
+             xmlns:vm="clr-namespace:Animon.ViewModels"
+             x:Class="Animon.Views.GameBoyPage"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#C20827">
+
+    <Grid RowDefinitions="154,*,126">
+
+        <GraphicsView Grid.RowSpan="3" InputTransparent="True">
+            <GraphicsView.Drawable><controls:BodyDrawable/></GraphicsView.Drawable>
+        </GraphicsView>
+
+        <!-- TOP: lid, profile lens, status lights, filter bar -->
+        <Grid Grid.Row="0">
+            <GraphicsView InputTransparent="True">
+                <GraphicsView.Drawable><controls:TopLidDrawable/></GraphicsView.Drawable>
+            </GraphicsView>
+
+            <!-- Profile lens -->
+            <VerticalStackLayout WidthRequest="102" Margin="6,8,0,0" Spacing="12"
+                                 HorizontalOptions="Start" VerticalOptions="Start">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Grid WidthRequest="82" HeightRequest="82" HorizontalOptions="Center">
+                    <Ellipse>
+                        <Ellipse.Fill>
+                            <LinearGradientBrush EndPoint="1,1">
+                                <GradientStop Color="#FFFFFF" Offset="0"/>
+                                <GradientStop Color="#8E9096" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse WidthRequest="68" HeightRequest="68" Stroke="#0B3A5C" StrokeThickness="2">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush Center="0.4,0.35" Radius="0.7">
+                                <GradientStop Color="#9BE0FF" Offset="0"/>
+                                <GradientStop Color="#29AAFD" Offset="0.55"/>
+                                <GradientStop Color="#0B5E9E" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Label Text="&#x1F9D1;" TextColor="Black" FontSize="36"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                    <Ellipse WidthRequest="20" HeightRequest="13" Fill="#B0FFFFFF"
+                             HorizontalOptions="Start" VerticalOptions="Start"
+                             Margin="17,13,0,0" Rotation="-35" InputTransparent="True"/>
+                </Grid>
+                <Label x:Name="UserNameLabel" Text="TRAINER"
+                       FontFamily="PressStart2P" FontSize="8"
+                       TextColor="White" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Status lights -->
+            <HorizontalStackLayout Spacing="2" Margin="0,18,24,0"
+                                   HorizontalOptions="End" VerticalOptions="Start">
+                <Grid WidthRequest="30" HeightRequest="30">
+                    <Ellipse x:Name="Halo1">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Color="#F098FB3B" Offset="0.25"/>
+                                <GradientStop Color="#0098FB3B" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse WidthRequest="13" HeightRequest="13" Stroke="#40000000" StrokeThickness="1">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush Center="0.35,0.3">
+                                <GradientStop Color="#FFFFFF" Offset="0"/>
+                                <GradientStop Color="#98FB3B" Offset="0.55"/>
+                                <GradientStop Color="#3E9E10" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </Grid>
+                <Grid WidthRequest="30" HeightRequest="30">
+                    <Ellipse x:Name="Halo2">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Color="#F055C8FF" Offset="0.25"/>
+                                <GradientStop Color="#0055C8FF" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse WidthRequest="13" HeightRequest="13" Stroke="#40000000" StrokeThickness="1">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush Center="0.35,0.3">
+                                <GradientStop Color="#FFFFFF" Offset="0"/>
+                                <GradientStop Color="#55C8FF" Offset="0.55"/>
+                                <GradientStop Color="#0A6CB0" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </Grid>
+                <Grid WidthRequest="30" HeightRequest="30">
+                    <Ellipse x:Name="Halo3">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Color="#F0FFF23C" Offset="0.25"/>
+                                <GradientStop Color="#00FFF23C" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse WidthRequest="13" HeightRequest="13" Stroke="#40000000" StrokeThickness="1">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush Center="0.35,0.3">
+                                <GradientStop Color="#FFFFFF" Offset="0"/>
+                                <GradientStop Color="#FFF23C" Offset="0.55"/>
+                                <GradientStop Color="#B89500" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </Grid>
+            </HorizontalStackLayout>
+
+            <!-- Filter bar (Pokédex only), in the notch beside the profile -->
+            <Border x:Name="FilterBar" x:DataType="vm:PokedexViewModel"
+                    IsVisible="False" Margin="130,70,10,6" Padding="6,2"
+                    BackgroundColor="#E4E5E8" Stroke="#55575C" StrokeThickness="2">
+                <Border.StrokeShape><RoundRectangle CornerRadius="10"/></Border.StrokeShape>
+                <Border.Shadow><Shadow Brush="Black" Offset="0,4" Radius="6" Opacity="0.5"/></Border.Shadow>
+                <Grid RowDefinitions="*,Auto" RowSpacing="2">
+                    <Entry Placeholder="Search..." PlaceholderColor="#6A6C72"
+                           Text="{Binding SearchText}" TextColor="#1F2A33"
+                           BackgroundColor="Transparent"
+                           FontFamily="PressStart2P" FontSize="8"/>
+                    <ScrollView Grid.Row="1" Orientation="Horizontal"
+                                HorizontalScrollBarVisibility="Never">
+                        <HorizontalStackLayout x:Name="ChipRow" Spacing="4" Padding="0,0,0,2"
+                                               BindableLayout.ItemsSource="{Binding Categories}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Border WidthRequest="32" HeightRequest="30"
+                                            BackgroundColor="#29AAFD" Stroke="#14425E" StrokeThickness="1">
+                                        <Border.StrokeShape><RoundRectangle CornerRadius="5"/></Border.StrokeShape>
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnCategoryTapped"/>
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{Binding ., Converter={StaticResource CategoryEmojiConverter}}"
+                                               TextColor="Black" FontSize="14"
+                                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </ScrollView>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- MIDDLE: raised screen housing -->
+        <Grid Grid.Row="1" Margin="10,2,10,0">
+            <GraphicsView InputTransparent="True">
+                <GraphicsView.Drawable><controls:BezelDrawable/></GraphicsView.Drawable>
+            </GraphicsView>
+            <!-- margins match BezelDrawable.Side / Top / Bottom -->
+            <Border Margin="14,24,14,40" Padding="0" StrokeThickness="0"
+                    BackgroundColor="{StaticResource ScreenBlue}">
+                <Border.StrokeShape><RoundRectangle CornerRadius="8"/></Border.StrokeShape>
+                <Grid x:Name="ScreenContainer" IsClippedToBounds="True">
+                    <screens:UserSettingsScreen x:Name="ScreenUserSettings"/>
+                    <screens:CaptureScreen      x:Name="ScreenCapture"/>
+                    <screens:HomeScreen         x:Name="ScreenHome"/>
+                    <screens:PokedexScreen      x:Name="ScreenPokedex"/>
+                    <screens:MapScreen          x:Name="ScreenMap"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- BOTTOM: controls -->
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="18,0,16,4">
+
+            <!-- Round button: back to Home -->
+            <Border WidthRequest="48" HeightRequest="48" StrokeThickness="2" Stroke="#050A0A"
+                    VerticalOptions="Start" Margin="0,18,0,0"
+                    SemanticProperties.Description="Home">
+                <Border.StrokeShape><Ellipse/></Border.StrokeShape>
+                <Border.Background>
+                    <RadialGradientBrush Center="0.35,0.3" Radius="0.8">
+                        <GradientStop Color="#5A6868" Offset="0"/>
+                        <GradientStop Color="#101818" Offset="0.8"/>
+                    </RadialGradientBrush>
+                </Border.Background>
+                <Border.Shadow><Shadow Brush="Black" Offset="0,4" Radius="6" Opacity="0.55"/></Border.Shadow>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHomeTapped"/>
+                </Border.GestureRecognizers>
+            </Border>
+
+            <!-- Slim buttons + green readout -->
+            <VerticalStackLayout Grid.Column="1" Spacing="14" VerticalOptions="Center">
+                <HorizontalStackLayout Spacing="14" HorizontalOptions="Center">
+                    <BoxView WidthRequest="40" HeightRequest="7" CornerRadius="3.5" Color="#FF5468">
+                        <BoxView.Shadow><Shadow Brush="Black" Offset="0,3" Radius="4" Opacity="0.6"/></BoxView.Shadow>
+                    </BoxView>
+                    <BoxView WidthRequest="40" HeightRequest="7" CornerRadius="3.5" Color="#29AAFD">
+                        <BoxView.Shadow><Shadow Brush="Black" Offset="0,3" Radius="4" Opacity="0.6"/></BoxView.Shadow>
+                    </BoxView>
+                </HorizontalStackLayout>
+                <Border HeightRequest="46" WidthRequest="150" HorizontalOptions="Center"
+                        Stroke="#1E3D24" StrokeThickness="3">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="6"/></Border.StrokeShape>
+                    <Border.Background>
+                        <LinearGradientBrush EndPoint="0,1">
+                            <GradientStop Color="#3F8F4C" Offset="0"/>
+                            <GradientStop Color="#6BD07A" Offset="0.35"/>
+                            <GradientStop Color="#51AE5F" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Label x:Name="ScreenNameLabel" Text="HOME"
+                           FontFamily="PressStart2P" FontSize="9" TextColor="#0E2A14"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- D-pad -->
+            <Grid x:Name="Dpad" Grid.Column="2" WidthRequest="116" HeightRequest="116"
+                  VerticalOptions="Center">
+                <GraphicsView InputTransparent="True">
+                    <GraphicsView.Drawable><controls:DpadDrawable/></GraphicsView.Drawable>
+                </GraphicsView>
+                <Grid Padding="4" RowDefinitions="*,*,*" ColumnDefinitions="*,*,*">
+                    <Grid Grid.Row="0" Grid.Column="1" BackgroundColor="Transparent">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnDPadTapped" CommandParameter="U"/></Grid.GestureRecognizers>
+                        <Label Text="U" FontFamily="PressStart2P" FontSize="11" TextColor="#E8F0EE"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Grid>
+                    <Grid Grid.Row="1" Grid.Column="0" BackgroundColor="Transparent">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnDPadTapped" CommandParameter="L"/></Grid.GestureRecognizers>
+                        <Label Text="L" FontFamily="PressStart2P" FontSize="11" TextColor="#E8F0EE"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Grid>
+                    <Grid Grid.Row="1" Grid.Column="2" BackgroundColor="Transparent">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnDPadTapped" CommandParameter="R"/></Grid.GestureRecognizers>
+                        <Label Text="R" FontFamily="PressStart2P" FontSize="11" TextColor="#E8F0EE"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Grid>
+                    <Grid Grid.Row="2" Grid.Column="1" BackgroundColor="Transparent">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnDPadTapped" CommandParameter="D"/></Grid.GestureRecognizers>
+                        <Label Text="D" FontFamily="PressStart2P" FontSize="11" TextColor="#E8F0EE"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+
+    </Grid>
+</ContentPage>

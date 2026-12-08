@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Animon.ViewModels"
+             x:Class="Animon.Views.Screens.CaptureScreen"
+             x:DataType="vm:CaptureViewModel"
+             BackgroundColor="{StaticResource ScreenBlue}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12" Spacing="12">
+
+            <!-- Header -->
+            <Border BackgroundColor="{StaticResource LcdDark}"
+                    Padding="12,8" StrokeThickness="0" Margin="-12,-12,-12,0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="0"/></Border.StrokeShape>
+                <Label Text="CAPTURE" FontFamily="PressStart2P" FontSize="10"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+            </Border>
+
+            <!-- Photo preview zone -->
+            <Border HeightRequest="220"
+                    BackgroundColor="{StaticResource CardWhite}"
+                    Stroke="{StaticResource CardStroke}" StrokeThickness="2"
+                    Margin="0,12,0,0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="6"/></Border.StrokeShape>
+                <Grid>
+                    <Image Source="{Binding PhotoPath}" Aspect="AspectFill"
+                           IsVisible="{Binding PhotoPath, Converter={StaticResource NullToBoolConverter}}"/>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10"
+                                         IsVisible="{Binding PhotoPath, Converter={StaticResource NullToBoolConverter}, ConverterParameter=invert}">
+                        <Label TextColor="Black" Text="&#x1F4F7;" FontSize="52" HorizontalOptions="Center"/>
+                        <Label Text="TAP CAMERA TO START" FontFamily="PressStart2P" FontSize="7"
+                               TextColor="{StaticResource InkSoft}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Camera / Gallery buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Border Grid.Column="0" BackgroundColor="{StaticResource ShellRed}"
+                        StrokeThickness="2" Stroke="{StaticResource ShellRedDark}" Padding="0,10">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="4"/></Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding TakePhotoCommand}"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="&#x1F4F7; CAMERA" FontFamily="PressStart2P" FontSize="8"
+                           TextColor="White" HorizontalOptions="Center"/>
+                </Border>
+                <Border Grid.Column="1" BackgroundColor="{StaticResource CardWhite}"
+                        StrokeThickness="2" Stroke="{StaticResource CardStroke}" Padding="0,10">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="4"/></Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding PickPhotoCommand}"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="&#x1F5BC; UPLOAD" FontFamily="PressStart2P" FontSize="8"
+                           TextColor="{StaticResource LensBlue}" HorizontalOptions="Center"/>
+                </Border>
+            </Grid>
+
+            <!-- Location status -->
+            <Label Text="{Binding LocationStatus}"
+                   FontFamily="PressStart2P" FontSize="7"
+                   TextColor="{StaticResource LensBlue}"
+                   IsVisible="{Binding LocationStatus, Converter={StaticResource NullToBoolConverter}}"/>
+
+            <!-- Identify spinner -->
+            <ActivityIndicator IsRunning="{Binding IsIdentifying}"
+                               Color="{StaticResource ShellRed}"
+                               HeightRequest="36"
+                               IsVisible="{Binding IsIdentifying}"/>
+
+            <!-- Identify button -->
+            <Border BackgroundColor="{StaticResource LensBlue}"
+                    StrokeThickness="2" Stroke="{StaticResource LensBlue}" Padding="0,12"
+                    IsVisible="{Binding PhotoPath, Converter={StaticResource NullToBoolConverter}}">
+                <Border.StrokeShape><RoundRectangle CornerRadius="4"/></Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding IdentifyCommand}"/>
+                </Border.GestureRecognizers>
+                <Label Text="&#x1F50D; IDENTIFY SPECIES" FontFamily="PressStart2P" FontSize="8"
+                       TextColor="White" HorizontalOptions="Center"/>
+            </Border>
+
+            <!-- AI identification result -->
+            <Border BackgroundColor="{StaticResource CardWhite}"
+                    Stroke="{StaticResource LensBlue}" StrokeThickness="2" Padding="12"
+                    IsVisible="{Binding Identified, Converter={StaticResource NullToBoolConverter}}">
+                <Border.StrokeShape><RoundRectangle CornerRadius="6"/></Border.StrokeShape>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="AI IDENTIFICATION" FontFamily="PressStart2P" FontSize="8"
+                           TextColor="{StaticResource LensBlue}"/>
+                    <Label Text="{Binding Identified.CommonName}" FontFamily="PressStart2P" FontSize="10"
+                           TextColor="{StaticResource InkColor}"/>
+                    <Label Text="{Binding Identified.Confidence, Converter={StaticResource ConfidenceToPercentConverter}}"
+                           FontFamily="PressStart2P" FontSize="8"
+                           TextColor="{StaticResource ShellRed}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Notes -->
+            <Border BackgroundColor="{StaticResource CardWhite}"
+                    Stroke="{StaticResource CardStroke}" StrokeThickness="1"
+                    IsVisible="{Binding PhotoPath, Converter={StaticResource NullToBoolConverter}}">
+                <Border.StrokeShape><RoundRectangle CornerRadius="4"/></Border.StrokeShape>
+                <Editor Placeholder="Add notes..." PlaceholderColor="{StaticResource InkSoft}"
+                        Text="{Binding Notes}"
+                        TextColor="{StaticResource InkColor}" BackgroundColor="Transparent"
+                        FontFamily="PressStart2P" FontSize="8"
+                        HeightRequest="80" Margin="8"/>
+            </Border>
+
+            <!-- Save button -->
+            <Border BackgroundColor="{StaticResource ShellRed}"
+                    StrokeThickness="2" Stroke="{StaticResource ShellRedDark}" Padding="0,14"
+                    IsVisible="{Binding PhotoPath, Converter={StaticResource NullToBoolConverter}}">
+                <Border.StrokeShape><RoundRectangle CornerRadius="4"/></Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding SaveCommand}"/>
+                </Border.GestureRecognizers>
+                <Label Text="&#x1F4BE; SAVE SIGHTING" FontFamily="PressStart2P" FontSize="8"
+                       TextColor="White" HorizontalOptions="Center"/>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

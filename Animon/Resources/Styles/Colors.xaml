@@ -1,21 +1,57 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
-    <Color x:Key="BackgroundColor">#0f1923</Color>
-    <Color x:Key="PrimaryColor">#fb2e01</Color>
-    <Color x:Key="PrimaryDarkColor">#b02100</Color>
-    <Color x:Key="SuccessColor">#6fcb9f</Color>
-    <Color x:Key="GoldColor">#ffe28a</Color>
-    <Color x:Key="LightColor">#fffeb3</Color>
-    <Color x:Key="BorderColor">#666547</Color>
-    <Color x:Key="NavyDarkColor">#0d1b2a</Color>
-    <Color x:Key="SlateColor">#263d52</Color>
-    <Color x:Key="TextPrimary">#f1f5f9</Color>
-    <Color x:Key="TextMuted">#94a3b8</Color>
-    <Color x:Key="RarityCommon">#94a3b8</Color>
-    <Color x:Key="RarityUncommon">#6fcb9f</Color>
-    <Color x:Key="RarityRare">#93c5fd</Color>
-    <Color x:Key="RarityEpic">#c084fc</Color>
-    <Color x:Key="RarityLegendary">#ffe28a</Color>
-    <Color x:Key="RarityExtinct">#fca5a5</Color>
+    <!-- Pokedex shell palette -->
+    <Color x:Key="LcdDark">#232629</Color>
+    <Color x:Key="ShellRed">#DC0A2D</Color>
+    <Color x:Key="ShellRedDark">#98071F</Color>
+    <Color x:Key="PageMint">#93CCA3</Color>
+    <Color x:Key="ScreenBlue">#C4F6F8</Color>
+    <Color x:Key="PanelYellow">#FFFDB8</Color>
+    <Color x:Key="CardWhite">#FFFFFF</Color>
+    <Color x:Key="CardStroke">#8FCBD3</Color>
+    <Color x:Key="InkColor">#1F2A33</Color>
+    <Color x:Key="InkSoft">#4F626D</Color>
+    <Color x:Key="LensBlue">#1479C9</Color>
+    <Color x:Key="DpadCream">#F8E08E</Color>
+    <Color x:Key="LightGreen">#98FB3B</Color>
+    <Color x:Key="LightBlue">#62B6E8</Color>
+    <Color x:Key="LightYellow">#EEF03C</Color>
+
+    <!-- Doolydays palette -->
+    <Color x:Key="PeacockColor">#053229</Color>
+    <Color x:Key="SpruceColor">#355E58</Color>
+    <Color x:Key="SapphireColor">#72B0AB</Color>
+    <Color x:Key="ArcticColor">#BCDDDC</Color>
+    <Color x:Key="LaceColor">#FFEDD1</Color>
+    <Color x:Key="BubblegumColor">#FDC1B4</Color>
+    <Color x:Key="BalletSlipperColor">#FE9179</Color>
+    <Color x:Key="SageColor">#CFB97E</Color>
+    <Color x:Key="PistachioColor">#B89D47</Color>
+
+    <!-- Semantic app colors -->
+    <Color x:Key="BackgroundColor">#071a0f</Color>
+    <Color x:Key="BodyColor">#355E58</Color>
+    <Color x:Key="BodyShadowColor">#1e3c33</Color>
+    <Color x:Key="ScreenBgColor">#081810</Color>
+    <Color x:Key="NavyDarkColor">#0f2619</Color>
+    <Color x:Key="SlateColor">#1a3d2e</Color>
+    <Color x:Key="PrimaryColor">#FE9179</Color>
+    <Color x:Key="PrimaryDarkColor">#c5614a</Color>
+    <Color x:Key="SuccessColor">#72B0AB</Color>
+    <Color x:Key="GoldColor">#CFB97E</Color>
+    <Color x:Key="LightColor">#FFEDD1</Color>
+    <Color x:Key="BorderColor">#355E58</Color>
+    <Color x:Key="AccentColor">#72B0AB</Color>
+    <Color x:Key="TextPrimary">#FFEDD1</Color>
+    <Color x:Key="TextSecondary">#BCDDDC</Color>
+    <Color x:Key="TextMuted">#72B0AB</Color>
+
+    <!-- Rarity colors mapped to new palette -->
+    <Color x:Key="RarityCommon">#6B7C8C</Color>
+    <Color x:Key="RarityUncommon">#17874B</Color>
+    <Color x:Key="RarityRare">#1479C9</Color>
+    <Color x:Key="RarityEpic">#8E44C9</Color>
+    <Color x:Key="RarityLegendary">#B87400</Color>
+    <Color x:Key="RarityExtinct">#B00F2A</Color>
 </ResourceDictionary>

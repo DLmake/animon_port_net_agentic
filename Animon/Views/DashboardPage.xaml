@@ -1,8 +1,134 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Animon.ViewModels"
              x:Class="Animon.Views.DashboardPage"
+             x:DataType="vm:DashboardViewModel"
              Title="Collection"
              BackgroundColor="#0f1923">
-    <Label Text="Loading..." TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Padding="16,12,16,0" Spacing="2">
+            <Label Text="ANIMON" FontFamily="PressStart2P" FontSize="20"
+                   TextColor="#fb2e01" HorizontalOptions="Center"/>
+            <Label Text="MY COLLECTION" FontFamily="PressStart2P" FontSize="10"
+                   TextColor="#6fcb9f" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <!-- Stats Row -->
+        <Grid Grid.Row="1" Margin="12,10,12,4" ColumnDefinitions="*,*,*,*,*" ColumnSpacing="6">
+
+            <Border Grid.Column="0" BackgroundColor="#0d1b2a" Stroke="#666547" StrokeThickness="1" Padding="4,8">
+                <Border.StrokeShape><RoundRectangle CornerRadius="2"/></Border.StrokeShape>
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="{Binding TotalCount}" FontFamily="PressStart2P" FontSize="14"
+                           TextColor="#ffe28a" HorizontalOptions="Center"/>
+                    <Label Text="TOTAL" FontFamily="PressStart2P" FontSize="6"
+                           TextColor="#aaaaaa" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="#0d1b2a" Stroke="#666547" StrokeThickness="1" Padding="4,8">
+                <Border.StrokeShape><RoundRectangle CornerRadius="2"/></Border.StrokeShape>
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="{Binding AnimalsCount}" FontFamily="PressStart2P" FontSize="14"
+                           TextColor="#6fcb9f" HorizontalOptions="Center"/>
+                    <Label Text="ANIMALS" FontFamily="PressStart2P" FontSize="6"
+                           TextColor="#aaaaaa" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="2" BackgroundColor="#0d1b2a" Stroke="#666547" StrokeThickness="1" Padding="4,8">
+                <Border.StrokeShape><RoundRectangle CornerRadius="2"/></Border.StrokeShape>
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="{Binding InsectsCount}" FontFamily="PressStart2P" FontSize="14"
+                           TextColor="#fb2e01" HorizontalOptions="Center"/>
+                    <Label Text="INSECTS" FontFamily="PressStart2P" FontSize="6"
+                           TextColor="#aaaaaa" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="3" BackgroundColor="#0d1b2a" Stroke="#666547" StrokeThickness="1" Padding="4,8">
+                <Border.StrokeShape><RoundRectangle CornerRadius="2"/></Border.StrokeShape>
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="{Binding PlantsCount}" FontFamily="PressStart2P" FontSize="14"
+                           TextColor="#6fcb9f" HorizontalOptions="Center"/>
+                    <Label Text="PLANTS" FontFamily="PressStart2P" FontSize="6"
+                           TextColor="#aaaaaa" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="4" BackgroundColor="#0d1b2a" Stroke="#ffe28a" StrokeThickness="1" Padding="4,8">
+                <Border.StrokeShape><RoundRectangle CornerRadius="2"/></Border.StrokeShape>
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="{Binding LegendaryCount}" FontFamily="PressStart2P" FontSize="14"
+                           TextColor="#ffe28a" HorizontalOptions="Center"/>
+                    <Label Text="LEGEND" FontFamily="PressStart2P" FontSize="6"
+                           TextColor="#ffe28a" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </Grid>
+
+        <!-- Empty State -->
+        <VerticalStackLayout Grid.Row="2" IsVisible="{Binding IsEmpty}"
+                             HorizontalOptions="Center" VerticalOptions="Center" Spacing="12">
+            <Label Text="&#x1F33F;" FontSize="48" HorizontalOptions="Center"/>
+            <Label Text="NO SIGHTINGS YET" FontFamily="PressStart2P" FontSize="10"
+                   TextColor="#6fcb9f" HorizontalOptions="Center"/>
+            <Label Text="Go capture some animons!" FontFamily="PressStart2P" FontSize="8"
+                   TextColor="#aaaaaa" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <!-- Sightings Grid -->
+        <CollectionView Grid.Row="2"
+                        IsVisible="{Binding IsNotBusy}"
+                        ItemsSource="{Binding Sightings}"
+                        Margin="10,4,10,10">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="8" VerticalItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:SightingEntry">
+                    <Border BackgroundColor="#0d1b2a"
+                            Stroke="{Binding Species.Rarity, Converter={StaticResource RarityColorConverter}}"
+                            StrokeThickness="2" Padding="0" Margin="2">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="2"/></Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DashboardViewModel}}, Path=ViewSightingCommand}"
+                                CommandParameter="{Binding .}"/>
+                        </Border.GestureRecognizers>
+                        <Grid RowDefinitions="100,Auto,Auto">
+
+                            <Image Grid.Row="0"
+                                   Source="{Binding Sighting.ImagePath}"
+                                   IsVisible="{Binding Sighting.ImagePath, Converter={StaticResource NullToBoolConverter}}"
+                                   Aspect="AspectFill"/>
+                            <Label Grid.Row="0"
+                                   Text="{Binding Species.Category, Converter={StaticResource CategoryEmojiConverter}}"
+                                   IsVisible="{Binding Sighting.ImagePath, Converter={StaticResource NullToBoolConverter}, ConverterParameter=invert}"
+                                   FontSize="40" HorizontalOptions="Center" VerticalOptions="Center"
+                                   BackgroundColor="#111e2a"/>
+
+                            <Label Grid.Row="1"
+                                   Text="{Binding Species.CommonName}"
+                                   FontFamily="PressStart2P" FontSize="7"
+                                   TextColor="White" Margin="6,4,6,2"
+                                   LineBreakMode="TailTruncation"/>
+
+                            <Label Grid.Row="2"
+                                   Text="{Binding Species.Rarity}"
+                                   FontFamily="PressStart2P" FontSize="6"
+                                   TextColor="{Binding Species.Rarity, Converter={StaticResource RarityColorConverter}}"
+                                   Margin="6,0,6,6"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
 </ContentPage>

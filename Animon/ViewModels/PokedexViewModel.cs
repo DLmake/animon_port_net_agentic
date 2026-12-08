@@ -21,17 +21,19 @@ public partial class PokedexViewModel : BaseViewModel {
         IsBusy = true;
         try {
             var allSpecies = await _species.GetAllAsync();
-            var caughtIds = await _sightings.GetCaughtSpeciesIdsAsync();
-            var caughtSet = caughtIds.ToHashSet();
-            _all = allSpecies.Select(sp => new SpeciesEntry(sp, caughtSet.Contains(sp.Id))).ToList();
+            var sightings = await _sightings.GetAllAsync();   // newest first
+            var caughtSet = sightings.Select(s => s.SpeciesId).ToHashSet();
+            var photos = sightings.Where(s => File.Exists(s.ImagePath))
+                .GroupBy(s => s.SpeciesId)
+                .ToDictionary(g => g.Key, g => g.First().ImagePath);
+            _all = allSpecies.Select(sp =>
+                new SpeciesEntry(sp, caughtSet.Contains(sp.Id), photos.GetValueOrDefault(sp.Id))).ToList();
             ApplyFilter();
         } finally { IsBusy = false; }
     }
     [RelayCommand] void SelectCategory(string cat) => SelectedCategory = cat;
-    [RelayCommand] async Task ViewSpecies(SpeciesEntry? entry) {
-        if (entry?.Species != null)
-            await Shell.Current.GoToAsync($"species-detail?id={entry.Species.Id}");
-    }
+    public Action<SpeciesEntry?>? OnViewSpecies { get; set; }
+    [RelayCommand] void ViewSpecies(SpeciesEntry? entry) => OnViewSpecies?.Invoke(entry);
     void ApplyFilter() {
         var filtered = _all.AsEnumerable();
         if (!string.IsNullOrEmpty(SearchText))

@@ -29,6 +29,7 @@ public static class MauiProgram
 		builder.Services.AddSingleton<Animon.Services.LocationService>();
 
 		// ViewModels
+		builder.Services.AddSingleton<Animon.ViewModels.GameBoyViewModel>();
 		builder.Services.AddTransient<Animon.ViewModels.DashboardViewModel>();
 		builder.Services.AddTransient<Animon.ViewModels.PokedexViewModel>();
 		builder.Services.AddTransient<Animon.ViewModels.CaptureViewModel>();
