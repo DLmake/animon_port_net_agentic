@@ -51,9 +51,7 @@ The catch then appears on **Home**, in the **Pokédex** with your photo, and as 
 
 ## Build from source
 
-The source on `main` is still version 1.0, where photo identification fails. **To try the app, install the APK above.**
-
-With the .NET 11 SDK and an Android emulator or phone connected:
+The source on `main` is version 1.1, the same code as the APK above. With the .NET 11 SDK and an Android emulator or phone connected:
 
 ```bash
 dotnet workload install maui-android
