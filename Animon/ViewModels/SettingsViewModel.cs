@@ -17,9 +17,14 @@ public partial class SettingsViewModel : BaseViewModel {
     [ObservableProperty] string apiKeyStatusColor = "#94a3b8";
     [ObservableProperty] string storageInfo = "";
     [RelayCommand] void SaveApiKey() {
+        // accepts the bare key or the whole {"api_token":"..."} page copied from iNaturalist
+        var token = System.Text.RegularExpressions.Regex.Match(ApiKey ?? "", @"eyJ[\w-]+\.[\w-]+\.[\w-]+");
+        ApiKey = token.Success ? token.Value : (ApiKey ?? "").Trim().Trim('"');
         _settings.SetApiKey(ApiKey);
-        ApiKeyStatus = string.IsNullOrWhiteSpace(ApiKey) ? "No key saved" : "Key saved ✓";
-        ApiKeyStatusColor = string.IsNullOrWhiteSpace(ApiKey) ? "#fca5a5" : "#6fcb9f";
+        ApiKeyStatus = ApiKey.Length == 0 ? "No key saved"
+            : token.Success ? "Key saved ✓"
+            : "Saved, but this does not look like an iNaturalist key";
+        ApiKeyStatusColor = token.Success ? "#6fcb9f" : "#fca5a5";
     }
     [RelayCommand] async Task ClearData() {
         await _db.Connection.DropTableAsync<Animon.Models.Sighting>();

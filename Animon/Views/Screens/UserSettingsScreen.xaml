@@ -37,6 +37,8 @@
                                TextColor="{StaticResource InkColor}" HorizontalOptions="Center"/>
                         <Label Text="Wildlife Explorer" FontFamily="PressStart2P" FontSize="7"
                                TextColor="{StaticResource LensBlue}" HorizontalOptions="Center"/>
+                        <Label x:Name="VersionLabel" FontFamily="PressStart2P" FontSize="6"
+                               TextColor="{StaticResource InkSoft}" HorizontalOptions="Center"/>
                     </VerticalStackLayout>
                 </Border>
 
@@ -52,7 +54,8 @@
                         <Border BackgroundColor="White"
                                 Stroke="{StaticResource CardStroke}" StrokeThickness="1">
                             <Border.StrokeShape><RoundRectangle CornerRadius="4"/></Border.StrokeShape>
-                            <Entry Text="{Binding ApiKey}"
+                            <Entry x:Name="KeyEntry" Text="{Binding ApiKey}"
+                                   Keyboard="Plain"
                                    Placeholder="Paste your API key here"
                                    PlaceholderColor="{StaticResource InkSoft}"
                                    TextColor="{StaticResource InkColor}"
@@ -65,11 +68,15 @@
                                 Padding="0,10">
                             <Border.StrokeShape><RoundRectangle CornerRadius="4"/></Border.StrokeShape>
                             <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding SaveApiKeyCommand}"/>
+                                <TapGestureRecognizer Command="{Binding SaveApiKeyCommand}" Tapped="OnSaveKeyTapped"/>
                             </Border.GestureRecognizers>
                             <Label Text="SAVE KEY" FontFamily="PressStart2P" FontSize="8"
                                    TextColor="White" HorizontalOptions="Center"/>
                         </Border>
+                        <Label Text="{Binding ApiKeyStatus}" FontFamily="PressStart2P" FontSize="7"
+                               LineHeight="1.6" HorizontalTextAlignment="Center"
+                               TextColor="{StaticResource InkColor}"
+                               IsVisible="{Binding ApiKeyStatus, Converter={StaticResource NullToBoolConverter}}"/>
                     </VerticalStackLayout>
                 </Border>
 
